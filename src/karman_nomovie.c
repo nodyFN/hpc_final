@@ -107,9 +107,9 @@ event no_output_stop (i += 4; t <= 15.)
 {
 }
 
-event adapt (i++) {
-  adapt_wavelet ({cs,u,f}, {1e-2,3e-2,3e-2,3e-2}, maxlevel, 4);
-}
+// event adapt (i++) {
+//   adapt_wavelet ({cs,u,f}, {1e-2,3e-2,3e-2,3e-2}, maxlevel, 4);
+// }
 
 /**
 ## See also
