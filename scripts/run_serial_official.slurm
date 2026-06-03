@@ -6,15 +6,15 @@
 #SBATCH --gres=gpu:8
 #SBATCH --time=01:00:00
 #SBATCH --job-name=karman_serial
-#SBATCH --chdir=/work/00alvinhpc00/ACD115061/hipac_basilisk
-#SBATCH --output=/work/00alvinhpc00/ACD115061/hipac_basilisk/logs/%x_%j.out
-#SBATCH --error=/work/00alvinhpc00/ACD115061/hipac_basilisk/logs/%x_%j.err
+#SBATCH --chdir=/home/nody0105/hipac_basilisk
+#SBATCH --output=/home/nody0105/hipac_basilisk/logs/%x_%j.out
+#SBATCH --error=/home/nody0105/hipac_basilisk/logs/%x_%j.err
 
 set -euo pipefail
 
 module purge
 
-source /work/00alvinhpc00/ACD115061/hipac_basilisk/env.sh
+source /home/nody0105/hipac_basilisk/env.sh
 
 export CC99='gcc -std=gnu99 -D_GNU_SOURCE -D_DEFAULT_SOURCE'
 export OMP_NUM_THREADS=1

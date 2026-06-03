@@ -6,9 +6,9 @@
 #SBATCH --gres=gpu:2
 #SBATCH --time=01:00:00
 #SBATCH --job-name=karman_official_mpi
-#SBATCH --chdir=/work/00alvinhpc00/ACD115061/hipac_basilisk
-#SBATCH --output=/work/00alvinhpc00/ACD115061/hipac_basilisk/logs/%x_%j.out
-#SBATCH --error=/work/00alvinhpc00/ACD115061/hipac_basilisk/logs/%x_%j.err
+#SBATCH --chdir=/home/nody0105/hipac_basilisk
+#SBATCH --output=/home/nody0105/hipac_basilisk/logs/%x_%j.out
+#SBATCH --error=/home/nody0105/hipac_basilisk/logs/%x_%j.err
 
 set -euo pipefail
 
@@ -73,7 +73,7 @@ NTASKS=${SLURM_NTASKS:-8}
 
 # Inside an sbatch allocation, srun is normally the correct Slurm launcher.
 # This is not running srun on the login node; it runs inside the batch job.
-/usr/bin/time -p srun -n $NTASKS $WORKDIR/build/karman_official_mpi \
+/usr/bin/time -p mpirun -np $NTASKS $WORKDIR/build/karman_official_mpi \
   > stdout.txt \
   2> stderr.txt
 
